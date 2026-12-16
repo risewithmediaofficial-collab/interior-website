@@ -23,7 +23,7 @@ export default function InteriorDesignPage() {
           description: 'Floor-to-ceiling storage, soft-close hardware, and restful lighting.',
         },
         {
-          title: 'Turnkey Execution',
+          title: 'Move-In-Ready Delivery',
           description: 'Single-point coordination from 3D visualization to final handover.',
         },
       ]}
