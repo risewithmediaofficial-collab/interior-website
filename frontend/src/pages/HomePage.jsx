@@ -2,21 +2,27 @@ import SeoHead from '../seo/SeoHead'
 import { localBusinessSchema } from '../seo/schemas'
 import HeroSection from '../components/sections/HeroSection'
 import AboutSection from '../components/sections/AboutSection'
-import FeaturedProjectsSection from '../components/sections/FeaturedProjectsSection'
+import ServicesSection from '../components/sections/ServicesSection'
+import UpvcSpecsSection from '../components/sections/UpvcSpecsSection'
+import WhyChooseUsSection from '../components/sections/WhyChooseUsSection'
+import RepairServicesSection from '../components/sections/RepairServicesSection'
 import HomeCtaSection from '../components/sections/HomeCtaSection'
 
 export default function HomePage() {
   return (
     <>
       <SeoHead
-        title="Interior Designers & PVC Solutions in Krishnagiri, Hosur & Dharmapuri"
-        description="Thoughtful residential interior design, PVC doors, uPVC windows, modular kitchens, and custom wardrobes in Krishnagiri, Hosur, and Dharmapuri, Tamil Nadu."
+        title="uPVC Doors, Windows & Interiors in Krishnagiri, Hosur & Dharmapuri"
+        description="Thenral uPVC Doors & Windows — 3+ years of manufacturing, installing & servicing uPVC doors, windows, modular kitchens, and home interiors in Krishnagiri, Hosur, and Dharmapuri."
         path="/"
         schema={localBusinessSchema}
       />
       <HeroSection />
       <AboutSection />
-      <FeaturedProjectsSection />
+      <ServicesSection />
+      <UpvcSpecsSection />
+      <WhyChooseUsSection />
+      <RepairServicesSection />
       <HomeCtaSection />
     </>
   )

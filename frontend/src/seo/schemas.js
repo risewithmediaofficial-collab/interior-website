@@ -1,12 +1,22 @@
-const SITE_URL = 'https://example.com'
+const SITE_URL = 'https://www.thenralupvc.com'
 
 export const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'HomeAndConstructionBusiness',
-  name: 'Interiors & PVC Solutions',
+  name: 'Thenral uPVC Doors and Windows',
   url: SITE_URL,
+  telephone: '+91 95664 18541',
+  email: 'thenralupvc@gmail.com',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'No. 2/634 A, Kurubarapalli, Nedusalai Road',
+    addressLocality: 'Krishnagiri',
+    addressRegion: 'Tamil Nadu',
+    postalCode: '635115',
+    addressCountry: 'IN',
+  },
   description:
-    'Minimal residential interior design, PVC doors, uPVC windows, modular kitchens, and bespoke wardrobes serving Krishnagiri, Hosur, and Dharmapuri, Tamil Nadu.',
+    'Manufacturer of all types of uPVC doors, uPVC windows, modular kitchens, and residential interiors serving Krishnagiri, Hosur, and Dharmapuri.',
   areaServed: [
     {
       '@type': 'City',
@@ -25,9 +35,9 @@ export const localBusinessSchema = {
     },
   ],
   serviceType: [
+    'uPVC Doors',
+    'uPVC Windows',
     'Interior Design',
-    'PVC Doors',
-    'PVC Windows',
     'Modular Kitchens',
     'Wardrobes',
   ],
@@ -42,7 +52,7 @@ export function createServiceSchema({ name, description, url, areaServed }) {
     url: `${SITE_URL}${url}`,
     provider: {
       '@type': 'HomeAndConstructionBusiness',
-      name: 'Interiors & PVC Solutions',
+      name: 'Thenral uPVC Doors and Windows',
     },
     areaServed: (areaServed || ['Krishnagiri', 'Hosur', 'Dharmapuri']).map((city) => ({
       '@type': 'City',

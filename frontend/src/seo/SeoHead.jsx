@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async'
 
-const SITE_URL = 'https://example.com'
-const SITE_NAME = 'Interiors & PVC Solutions'
+const SITE_URL = 'https://www.thenralupvc.com'
+const SITE_NAME = 'Thenral uPVC Doors & Windows'
 
 export default function SeoHead({
   title,

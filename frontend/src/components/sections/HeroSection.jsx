@@ -2,45 +2,49 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { motion } from 'framer-motion'
 import heroInterior from '../../assets/images/hero-interior.webp'
-import serviceKitchen from '../../assets/images/service-kitchen.webp'
+import servicePvcDoor from '../../assets/images/service-pvc-door.webp'
 import { SERVICES } from '../../data/servicesData'
 import { useMotionConfig } from '../../hooks/useMotionConfig'
+import { TextReveal } from '../MotionPrimitives'
 
 export default function HeroSection() {
   const { shouldReduceMotion } = useMotionConfig()
 
   return (
-    <section className="relative overflow-hidden bg-[#FAFAF7] pt-10 lg:pt-16">
-      {/* Subtle architectural floorplan grid background */}
+    <section className="relative overflow-hidden bg-white pt-10 lg:pt-14">
+      {/* Subtle architectural blueprint grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[540px] opacity-[0.04]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[520px] opacity-[0.045]"
         style={{
           backgroundImage:
-            'linear-gradient(to right, #171717 1px, transparent 1px), linear-gradient(to bottom, #171717 1px, transparent 1px)',
+            'linear-gradient(to right, #2B3990 1px, transparent 1px), linear-gradient(to bottom, #2B3990 1px, transparent 1px)',
           backgroundSize: '48px 48px',
         }}
       />
 
       <div className="relative mx-auto max-w-6xl px-6 text-center lg:px-10">
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#737C62]">
+        <TextReveal immediate>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#4A90D9]">
             Krishnagiri &middot; Hosur &middot; Dharmapuri
           </p>
-          <h1 className="mx-auto max-w-3xl text-4xl font-semibold leading-[1.04] tracking-[-0.03em] text-[#171717] sm:text-5xl lg:text-[4rem]">
-            Spaces Designed to Feel Like Home.
+        </TextReveal>
+        <TextReveal immediate delay={0.06}>
+          <h1 className="mx-auto max-w-3xl text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#0F172A] sm:text-[42px] lg:text-[50px]">
+            Frames That Welcome <span className="text-[#2B3990]">Quiet.</span>
           </h1>
-        </motion.div>
+        </TextReveal>
+        <TextReveal immediate delay={0.12}>
+          <p className="mt-3 font-serif text-lg italic text-[#2B3990] sm:text-xl">
+            Built with Science, Built for Future.
+          </p>
+        </TextReveal>
 
-        {/* Organic torn-paper architectural cutout */}
+        {/* Organic cutout showcase */}
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.98 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           className="relative mx-auto mt-8 flex max-w-3xl items-center justify-center"
         >
           <svg width="0" height="0" className="absolute">
@@ -55,29 +59,29 @@ export default function HeroSection() {
           </svg>
 
           <div
-            className="w-full max-w-[540px] overflow-hidden bg-[#EAE8E1]"
+            className="w-full max-w-[540px] overflow-hidden bg-[#F3F6FB] ring-1 ring-[#2B3990]/10"
             style={{ clipPath: 'url(#hero-organic-cutout)' }}
           >
             <img
               src={heroInterior}
-              alt="Sunlit minimal living room with warm beige walls and slim-frame PVC windows"
+              alt="Sunlit minimal living room with slim-frame uPVC windows"
               width={1344}
               height={756}
               fetchPriority="high"
               decoding="async"
-              className="aspect-[16/10] w-full object-cover"
+              className="aspect-[16/10] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
             />
           </div>
 
           <div
-            className="hidden w-32 overflow-hidden bg-[#EAE8E1] sm:block md:absolute md:-right-4 md:bottom-4 md:w-36"
+            className="hidden w-32 overflow-hidden bg-[#F3F6FB] shadow-lg shadow-[#2B3990]/15 sm:block md:absolute md:-right-4 md:bottom-4 md:w-36"
             style={{ clipPath: 'url(#hero-accent-cutout)' }}
           >
             <img
-              src={serviceKitchen}
-              alt="Minimalist sage and limestone modular kitchen detail"
-              width={1152}
-              height={864}
+              src={servicePvcDoor}
+              alt="uPVC door with frosted glass and louvered panel"
+              width={1000}
+              height={1000}
               fetchPriority="high"
               decoding="async"
               className="aspect-square w-full object-cover"
@@ -88,18 +92,15 @@ export default function HeroSection() {
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.65, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
           className="mt-6 flex flex-col items-center gap-4"
         >
-          <p className="text-sm text-[#777777] sm:text-base">
-            Thoughtful interiors. Modern PVC solutions.
-          </p>
           <Link
             to="/contact"
-            className="group inline-flex items-center gap-2 rounded-full bg-[#171717] px-6 py-2.5 text-xs font-medium uppercase tracking-wider text-[#FAFAF7] transition-colors duration-200 hover:bg-[#737C62]"
+            className="group inline-flex items-center gap-2 rounded-full bg-[#2B3990] px-7 py-3 text-base font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#4A90D9]"
           >
-            <span>Book a Consultation</span>
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            <span>Book Free Measure</span>
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
         </motion.div>
       </div>
@@ -110,7 +111,7 @@ export default function HeroSection() {
           <Link
             key={service.id}
             to={service.to}
-            className="group relative overflow-hidden bg-[#EAE8E1]"
+            className="group relative overflow-hidden bg-[#F3F6FB]"
           >
             <img
               src={service.image}
@@ -119,10 +120,10 @@ export default function HeroSection() {
               height={service.height}
               loading="lazy"
               decoding="async"
-              className="aspect-[4/4.6] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+              className="aspect-[4/4.6] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
             />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#171717]/75 via-[#171717]/25 to-transparent p-4">
-              <span className="text-xs font-medium tracking-wide text-[#FAFAF7]">
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#131B4D]/85 via-[#131B4D]/35 to-transparent p-4">
+              <span className="text-xs font-semibold tracking-wide text-white">
                 {service.title}
               </span>
             </div>

@@ -13,7 +13,7 @@ const ContactPage = lazy(() => import('../pages/ContactPage'))
 function PageFallback() {
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-7xl items-center justify-center px-6">
-      <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#EAE8E1] border-t-[#737C62]" />
+      <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#E6ECF8] border-t-[#2B3990]" />
     </div>
   )
 }

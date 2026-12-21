@@ -1,13 +1,13 @@
 import { useState } from 'react'
-import { Phone, MessageCircle, MapPin, Check } from 'lucide-react'
+import { Phone, MessageCircle, MapPin, Mail, Check } from 'lucide-react'
 import { SITE_INFO } from '../../data/siteData'
-import { FadeIn } from '../MotionPrimitives'
+import { FadeIn, TextReveal } from '../MotionPrimitives'
 
 const INITIAL_FORM = {
   name: '',
   phone: '',
   location: 'Krishnagiri',
-  service: 'Interior Design',
+  service: 'uPVC Windows',
   message: '',
 }
 
@@ -27,69 +27,84 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
+    <section id="contact" className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-24">
       <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
-        <FadeIn className="lg:col-span-5">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#737C62]">
-            Enquiry
-          </p>
-          <h2 className="font-serif text-3xl font-medium tracking-tight text-[#171717] sm:text-4xl lg:text-5xl">
-            Let&apos;s Design Your Space.
-          </h2>
-          <p className="mt-5 max-w-md text-base leading-relaxed text-[#777777]">
-            Book a site visit or request a material consultation across our service
-            regions.
-          </p>
+        <div className="lg:col-span-5">
+          <TextReveal immediate>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#4A90D9]">
+              Get in Touch
+            </p>
+          </TextReveal>
+          <TextReveal immediate delay={0.05}>
+            <h1 className="text-[34px] font-semibold tracking-tight text-[#0F172A] sm:text-[42px] lg:text-[48px]">
+              Talk to Our <span className="text-[#2B3990]">Team.</span>
+            </h1>
+          </TextReveal>
+          <FadeIn immediate delay={0.1}>
+            <p className="mt-4 max-w-md text-base leading-relaxed text-[#52607A]">
+              Free on-site measurement across Krishnagiri, Hosur, and Dharmapuri.
+            </p>
 
-          <div className="mt-10 space-y-5 border-t border-[#EAE8E1] pt-8">
-            <a
-              href={SITE_INFO.phoneHref}
-              className="flex items-center gap-4 text-sm font-medium text-[#171717] transition-colors hover:text-[#737C62]"
-            >
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#EAE8E1]">
-                <Phone className="h-4 w-4 text-[#171717]" />
-              </span>
-              <span>{SITE_INFO.phoneDisplay}</span>
-            </a>
+            <div className="mt-8 space-y-4 border-t border-[#E6ECF8] pt-8">
+              <a
+                href={SITE_INFO.phoneHref}
+                className="flex items-center gap-4 text-base font-semibold text-[#0F172A] transition-colors hover:text-[#2B3990]"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F3F6FB] text-[#2B3990]">
+                  <Phone className="h-4 w-4" />
+                </span>
+                <span>{SITE_INFO.phoneDisplay}</span>
+              </a>
 
-            <a
-              href={SITE_INFO.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-4 text-sm font-medium text-[#171717] transition-colors hover:text-[#737C62]"
-            >
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#737C62]/15">
-                <MessageCircle className="h-4 w-4 text-[#737C62]" />
-              </span>
-              <span>WhatsApp Enquiry</span>
-            </a>
+              <a
+                href={SITE_INFO.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 text-base font-semibold text-[#0F172A] transition-colors hover:text-[#2B3990]"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#2B3990]/10 text-[#2B3990]">
+                  <MessageCircle className="h-4 w-4" />
+                </span>
+                <span>WhatsApp Enquiry</span>
+              </a>
 
-            <div className="flex items-center gap-4 text-sm text-[#777777]">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#EAE8E1]">
-                <MapPin className="h-4 w-4 text-[#171717]" />
-              </span>
-              <span>Krishnagiri, Hosur &amp; Dharmapuri</span>
+              <a
+                href={`mailto:${SITE_INFO.emailDisplay}`}
+                className="flex items-center gap-4 text-base text-[#52607A] transition-colors hover:text-[#2B3990]"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F3F6FB] text-[#2B3990]">
+                  <Mail className="h-4 w-4" />
+                </span>
+                <span>{SITE_INFO.emailDisplay}</span>
+              </a>
+
+              <div className="flex items-start gap-4 text-sm leading-relaxed text-[#52607A]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F3F6FB] text-[#2B3990]">
+                  <MapPin className="h-4 w-4" />
+                </span>
+                <span className="pt-1">{SITE_INFO.address}</span>
+              </div>
             </div>
-          </div>
-        </FadeIn>
+          </FadeIn>
+        </div>
 
-        <FadeIn delay={0.08} className="lg:col-span-7">
-          <div className="rounded-2xl border border-[#EAE8E1] bg-white/60 p-6 sm:p-10">
+        <FadeIn delay={0.12} className="lg:col-span-7">
+          <div className="rounded-2xl border border-[#E6ECF8] bg-[#F3F6FB]/70 p-6 sm:p-10">
             {submitted ? (
               <div className="flex flex-col items-start gap-4 py-8">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#737C62] text-[#FAFAF7]">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#2B3990] text-white">
                   <Check className="h-5 w-5" />
                 </span>
-                <h3 className="text-xl font-semibold text-[#171717]">
-                  Thank you for reaching out.
-                </h3>
-                <p className="text-sm text-[#777777]">
-                  Our studio team will contact you shortly to schedule your consultation.
+                <h2 className="text-xl font-semibold text-[#0F172A]">
+                  Enquiry Received.
+                </h2>
+                <p className="text-sm text-[#52607A]">
+                  {SITE_INFO.proprietor} and the Thenral team will call you shortly.
                 </p>
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="mt-2 text-sm font-medium text-[#737C62] underline underline-offset-4"
+                  className="mt-2 text-sm font-semibold text-[#2B3990] underline underline-offset-4"
                 >
                   Send another enquiry
                 </button>
@@ -100,7 +115,7 @@ export default function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="mb-2 block text-xs font-medium uppercase tracking-wider text-[#777777]"
+                      className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#52607A]"
                     >
                       Name
                     </label>
@@ -112,13 +127,13 @@ export default function ContactSection() {
                       value={form.name}
                       onChange={handleChange}
                       placeholder="Your name"
-                      className="w-full rounded-xl border border-[#EAE8E1] bg-[#FAFAF7] px-4 py-3 text-sm text-[#171717] outline-none transition-colors focus:border-[#737C62]"
+                      className="w-full rounded-xl border border-[#E6ECF8] bg-white px-4 py-3 text-base text-[#0F172A] outline-none transition-colors focus:border-[#2B3990]"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="contact-phone"
-                      className="mb-2 block text-xs font-medium uppercase tracking-wider text-[#777777]"
+                      className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#52607A]"
                     >
                       Phone / WhatsApp
                     </label>
@@ -130,7 +145,7 @@ export default function ContactSection() {
                       value={form.phone}
                       onChange={handleChange}
                       placeholder="+91"
-                      className="w-full rounded-xl border border-[#EAE8E1] bg-[#FAFAF7] px-4 py-3 text-sm text-[#171717] outline-none transition-colors focus:border-[#737C62]"
+                      className="w-full rounded-xl border border-[#E6ECF8] bg-white px-4 py-3 text-base text-[#0F172A] outline-none transition-colors focus:border-[#2B3990]"
                     />
                   </div>
                 </div>
@@ -139,7 +154,7 @@ export default function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-location"
-                      className="mb-2 block text-xs font-medium uppercase tracking-wider text-[#777777]"
+                      className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#52607A]"
                     >
                       Location
                     </label>
@@ -148,7 +163,7 @@ export default function ContactSection() {
                       name="location"
                       value={form.location}
                       onChange={handleChange}
-                      className="w-full rounded-xl border border-[#EAE8E1] bg-[#FAFAF7] px-4 py-3 text-sm text-[#171717] outline-none transition-colors focus:border-[#737C62]"
+                      className="w-full rounded-xl border border-[#E6ECF8] bg-white px-4 py-3 text-base text-[#0F172A] outline-none transition-colors focus:border-[#2B3990]"
                     >
                       <option value="Krishnagiri">Krishnagiri</option>
                       <option value="Hosur">Hosur</option>
@@ -159,20 +174,20 @@ export default function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-service"
-                      className="mb-2 block text-xs font-medium uppercase tracking-wider text-[#777777]"
+                      className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#52607A]"
                     >
-                      Service
+                      Requirement
                     </label>
                     <select
                       id="contact-service"
                       name="service"
                       value={form.service}
                       onChange={handleChange}
-                      className="w-full rounded-xl border border-[#EAE8E1] bg-[#FAFAF7] px-4 py-3 text-sm text-[#171717] outline-none transition-colors focus:border-[#737C62]"
+                      className="w-full rounded-xl border border-[#E6ECF8] bg-white px-4 py-3 text-base text-[#0F172A] outline-none transition-colors focus:border-[#2B3990]"
                     >
+                      <option value="uPVC Windows">uPVC Windows</option>
+                      <option value="uPVC Doors">uPVC Doors</option>
                       <option value="Interior Design">Interior Design</option>
-                      <option value="PVC Doors">PVC Doors</option>
-                      <option value="PVC Windows">PVC Windows</option>
                       <option value="Modular Kitchen">Modular Kitchen</option>
                       <option value="Wardrobes">Wardrobes</option>
                     </select>
@@ -182,9 +197,9 @@ export default function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="mb-2 block text-xs font-medium uppercase tracking-wider text-[#777777]"
+                    className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#52607A]"
                   >
-                    Project Brief
+                    Note
                   </label>
                   <textarea
                     id="contact-message"
@@ -192,14 +207,14 @@ export default function ContactSection() {
                     rows={3}
                     value={form.message}
                     onChange={handleChange}
-                    placeholder="New home, renovation, or PVC doors & windows..."
-                    className="w-full resize-none rounded-xl border border-[#EAE8E1] bg-[#FAFAF7] px-4 py-3 text-sm text-[#171717] outline-none transition-colors focus:border-[#737C62]"
+                    placeholder="New home, renovation, or uPVC doors & windows..."
+                    className="w-full resize-none rounded-xl border border-[#E6ECF8] bg-white px-4 py-3 text-base text-[#0F172A] outline-none transition-colors focus:border-[#2B3990]"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center rounded-full bg-[#171717] px-7 py-3.5 text-sm font-medium text-[#FAFAF7] transition-colors duration-200 hover:bg-[#737C62] sm:w-auto"
+                  className="inline-flex w-full items-center justify-center rounded-full bg-[#2B3990] px-7 py-3.5 text-base font-semibold text-white transition-colors duration-200 hover:bg-[#4A90D9] sm:w-auto"
                 >
                   Request Consultation
                 </button>

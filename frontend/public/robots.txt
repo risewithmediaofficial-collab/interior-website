@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://avarainteriors.in/sitemap.xml
+Sitemap: https://www.thenralupvc.com/sitemap.xml
