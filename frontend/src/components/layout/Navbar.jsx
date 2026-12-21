@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X, ChevronDown } from 'lucide-react'
 import { NAV_LINKS } from '../../data/siteData'
 import { cn } from '../../utils/cn'
@@ -10,6 +10,9 @@ export default function Navbar() {
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const { pathname } = useLocation()
+
+  const isServicesActive = ['/pvc-windows', '/pvc-doors', '/interior-design', '/modular-kitchen'].includes(pathname)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16)
@@ -31,7 +34,7 @@ export default function Navbar() {
           <ThenralLogo variant="light" />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary Navigation">
+        <nav className="hidden items-center gap-2 md:flex" aria-label="Primary Navigation">
           {NAV_LINKS.map((item) =>
             item.children ? (
               <div
@@ -44,7 +47,12 @@ export default function Navbar() {
                   type="button"
                   onClick={() => setDropdownOpen((prev) => !prev)}
                   aria-expanded={dropdownOpen}
-                  className="inline-flex items-center gap-1 py-2 text-base font-medium tracking-wide text-[#52607A] transition-colors duration-200 hover:text-[#2B3990]"
+                  className={cn(
+                    'relative inline-flex items-center gap-1 rounded-full px-4 py-2 text-base font-medium tracking-wide transition-all duration-200',
+                    isServicesActive
+                      ? 'bg-[#F3F6FB] font-semibold text-[#2B3990] ring-1 ring-[#2B3990]/15'
+                      : 'text-[#52607A] hover:bg-[#F3F6FB]/70 hover:text-[#2B3990]'
+                  )}
                 >
                   <span>{item.label}</span>
                   <ChevronDown
@@ -86,10 +94,10 @@ export default function Navbar() {
                 end={item.to === '/'}
                 className={({ isActive }) =>
                   cn(
-                    'relative text-base font-medium tracking-wide transition-colors duration-200',
+                    'relative rounded-full px-4 py-2 text-base font-medium tracking-wide transition-all duration-200',
                     isActive
-                      ? 'text-[#2B3990]'
-                      : 'text-[#52607A] hover:text-[#2B3990]'
+                      ? 'bg-[#F3F6FB] font-semibold text-[#2B3990] ring-1 ring-[#2B3990]/15'
+                      : 'text-[#52607A] hover:bg-[#F3F6FB]/70 hover:text-[#2B3990]'
                   )
                 }
               >
