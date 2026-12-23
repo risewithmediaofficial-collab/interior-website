@@ -5,17 +5,19 @@ export default function ThenralLogo({ variant = 'light', className = '' }) {
     <div
       className={
         isDark
-          ? `inline-flex items-center rounded-xl bg-white px-3 py-2 ${className}`
+          ? `inline-flex items-center rounded-xl bg-white px-4 py-2.5 ${className}`
           : `inline-flex items-center ${className}`
       }
     >
       <img
-        src="/thenral%20logo.jpeg"
+        src="/thenral-logo.webp"
         alt="Thenral uPVC Doors and Windows"
+        width={872}
+        height={1017}
         className={
           isDark
-            ? 'h-16 w-auto object-contain'
-            : 'h-16 w-auto object-contain mix-blend-multiply sm:h-[72px]'
+            ? 'h-20 w-auto object-contain'
+            : 'h-20 w-auto object-contain mix-blend-multiply sm:h-24'
         }
         decoding="async"
       />

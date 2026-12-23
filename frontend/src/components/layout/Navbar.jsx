@@ -29,7 +29,7 @@ export default function Navbar() {
           : 'border-b border-transparent bg-white/90 backdrop-blur-sm'
       )}
     >
-      <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-6 lg:px-10">
+      <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-6 sm:h-28 lg:px-10">
         <Link to="/" aria-label="Thenral uPVC Doors and Windows Home">
           <ThenralLogo variant="light" />
         </Link>
